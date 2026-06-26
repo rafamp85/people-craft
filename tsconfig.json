@@ -8,7 +8,8 @@
     "paths": {
       "@shared/*": ["src/shared/*"],
       "@people/*": ["src/people/*"],
-      "@users/*": ["src/users/*"]
+      "@users/*": ["src/users/*"],
+      "@roles/*": ["src/roles/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

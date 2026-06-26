@@ -4,11 +4,12 @@ import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { DATE_FORMAT } from '@shared/domain/date-format.port';
 import { selectIsGlobalLoading } from '@shared/infrastructure/store/loading/loading.selectors';
+import { ConfirmationDialogComponent } from '@shared/infrastructure/ui/confirmation-dialog/confirmation-dialog.component';
 import { LoadingIndicatorComponent } from '@shared/infrastructure/ui/loading-indicator/loading-indicator.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LoadingIndicatorComponent],
+  imports: [RouterOutlet, LoadingIndicatorComponent, ConfirmationDialogComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

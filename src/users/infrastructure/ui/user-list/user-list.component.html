@@ -4,7 +4,10 @@
       <h1 id="user-list-title">Users</h1>
       <p class="user-page__subtitle">Manage application users</p>
     </div>
-    <a class="user-page__primary-action" routerLink="/users/new">Create user</a>
+    <div class="user-page__nav">
+      <a class="user-page__secondary-link" routerLink="/roles">Roles</a>
+      <a class="user-page__primary-action" routerLink="/users/new">Create user</a>
+    </div>
   </header>
 
   @if (error(); as errorMessage) {
@@ -44,7 +47,7 @@
                   type="button"
                   class="user-table__danger"
                   [disabled]="deletingId() === user.id"
-                  (click)="requestDelete(user.id)"
+                  (click)="requestDelete(user)"
                 >
                   Delete
                 </button>
@@ -57,30 +60,6 @@
           }
         </tbody>
       </table>
-    </div>
-  }
-
-  @if (pendingDeleteId(); as pendingId) {
-    <div class="user-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title">
-      <div class="user-dialog__panel">
-        <h2 id="delete-dialog-title">Delete user</h2>
-        <p>
-          Are you sure you want to delete
-          <strong>{{ pendingDeleteUser()?.name ?? 'this user' }}</strong>?
-          This action cannot be undone.
-        </p>
-        <div class="user-dialog__actions">
-          <button type="button" class="user-dialog__cancel" (click)="cancelDelete()">Cancel</button>
-          <button
-            type="button"
-            class="user-dialog__confirm"
-            [disabled]="deletingId() === pendingId"
-            (click)="confirmDelete()"
-          >
-            Delete user
-          </button>
-        </div>
-      </div>
     </div>
   }
 </section>

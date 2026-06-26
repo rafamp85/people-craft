@@ -2,18 +2,13 @@ import { Component, inject, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
+import { CONFIRMATION_DIALOG } from '@shared/domain/confirmation-dialog.port';
 import { LoadingIndicatorComponent } from '@shared/infrastructure/ui/loading-indicator/loading-indicator.component';
 
+import { UserListItemDto } from '../../../application/dtos/user.dto';
 import { canEditUser } from '../../guards/user-update.guard';
 import { UsersActions } from '../../store/users.actions';
-import {
-  selectDeletingId,
-  selectError,
-  selectLoading,
-  selectPendingDeleteId,
-  selectUsers,
-} from '../../store/users.reducer';
-import { selectPendingDeleteUser } from '../../store/users.selectors';
+import { selectDeletingId, selectError, selectLoading, selectUsers } from '../../store/users.reducer';
 
 @Component({
   selector: 'app-user-list',
@@ -23,17 +18,12 @@ import { selectPendingDeleteUser } from '../../store/users.selectors';
 })
 export class UserListComponent implements OnInit {
   private readonly store = inject(Store);
+  private readonly confirmationDialog = inject(CONFIRMATION_DIALOG);
 
   protected readonly users = toSignal(this.store.select(selectUsers), { initialValue: [] });
   protected readonly loading = toSignal(this.store.select(selectLoading), { initialValue: false });
   protected readonly error = toSignal(this.store.select(selectError), { initialValue: null });
   protected readonly deletingId = toSignal(this.store.select(selectDeletingId), { initialValue: null });
-  protected readonly pendingDeleteId = toSignal(this.store.select(selectPendingDeleteId), {
-    initialValue: null,
-  });
-  protected readonly pendingDeleteUser = toSignal(this.store.select(selectPendingDeleteUser), {
-    initialValue: null,
-  });
 
   protected readonly canEditUser = canEditUser;
 
@@ -41,19 +31,15 @@ export class UserListComponent implements OnInit {
     this.store.dispatch(UsersActions.loadUsers());
   }
 
-  protected requestDelete(id: string): void {
-    this.store.dispatch(UsersActions.requestDelete({ id }));
-  }
+  protected async requestDelete(user: UserListItemDto): Promise<void> {
+    const confirmed = await this.confirmationDialog.confirm({
+      title: 'Delete user',
+      message: `Are you sure you want to delete ${user.name}? This action cannot be undone.`,
+      confirmLabel: 'Delete user',
+    });
 
-  protected cancelDelete(): void {
-    this.store.dispatch(UsersActions.cancelDelete());
-  }
-
-  protected confirmDelete(): void {
-    const id = this.pendingDeleteId();
-
-    if (id) {
-      this.store.dispatch(UsersActions.deleteUser({ id }));
+    if (confirmed) {
+      this.store.dispatch(UsersActions.deleteUser({ id: user.id }));
     }
   }
 }

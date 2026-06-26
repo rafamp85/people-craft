@@ -20,8 +20,5 @@ export const UsersActions = createActionGroup({
     'Delete User': props<{ id: string }>(),
     'Delete User Success': emptyProps(),
     'Delete User Failure': props<{ error: string }>(),
-
-    'Request Delete': props<{ id: string }>(),
-    'Cancel Delete': emptyProps(),
   },
 });

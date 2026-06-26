@@ -9,7 +9,6 @@ export interface UsersState {
   readonly loading: boolean;
   readonly saving: boolean;
   readonly deletingId: string | null;
-  readonly pendingDeleteId: string | null;
   readonly error: string | null;
 }
 
@@ -19,7 +18,6 @@ const initialState: UsersState = {
   loading: false,
   saving: false,
   deletingId: null,
-  pendingDeleteId: null,
   error: null,
 };
 
@@ -80,20 +78,11 @@ export const usersFeature = createFeature({
     on(UsersActions.deleteUserSuccess, (state) => ({
       ...state,
       deletingId: null,
-      pendingDeleteId: null,
     })),
     on(UsersActions.deleteUserFailure, (state, { error }) => ({
       ...state,
       deletingId: null,
       error,
-    })),
-    on(UsersActions.requestDelete, (state, { id }) => ({
-      ...state,
-      pendingDeleteId: id,
-    })),
-    on(UsersActions.cancelDelete, (state) => ({
-      ...state,
-      pendingDeleteId: null,
     })),
   ),
 });
@@ -105,6 +94,5 @@ export const {
   selectLoading,
   selectSaving,
   selectDeletingId,
-  selectPendingDeleteId,
   selectError,
 } = usersFeature;

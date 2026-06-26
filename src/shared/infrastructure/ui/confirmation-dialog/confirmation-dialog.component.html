@@ -1,0 +1,26 @@
+@if (dialog.state(); as dialogState) {
+  <div class="confirmation-dialog" role="dialog" aria-modal="true" [attr.aria-labelledby]="'confirmation-dialog-title'">
+    <div class="confirmation-dialog__panel">
+      <h2 id="confirmation-dialog-title">{{ dialogState.title }}</h2>
+      <p>{{ dialogState.message }}</p>
+      <div class="confirmation-dialog__actions">
+        <button
+          type="button"
+          class="confirmation-dialog__cancel"
+          [disabled]="dialogState.confirming"
+          (click)="cancel()"
+        >
+          {{ dialogState.cancelLabel }}
+        </button>
+        <button
+          type="button"
+          class="confirmation-dialog__confirm"
+          [disabled]="dialogState.confirming"
+          (click)="confirm()"
+        >
+          {{ dialogState.confirming ? 'Processing…' : dialogState.confirmLabel }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
