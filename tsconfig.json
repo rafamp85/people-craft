@@ -1,15 +1,11 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
     "paths": {
-      "@shared/*": ["src/shared/*"],
-      "@people/*": ["src/people/*"],
-      "@users/*": ["src/users/*"],
-      "@roles/*": ["src/roles/*"]
+      "@common/*": ["src/common/*"],
+      "@module/*": ["src/module/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
