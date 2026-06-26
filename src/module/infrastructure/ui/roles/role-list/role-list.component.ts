@@ -1,6 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { CONFIRMATION_DIALOG } from '@common/domain/confirmation-dialog.port';
 import { LoadingIndicatorComponent } from '@common/infrastructure/ui/loading-indicator/loading-indicator.component';
@@ -15,7 +14,7 @@ import {
 
 @Component({
   selector: 'app-role-list',
-  imports: [RouterLink, LoadingIndicatorComponent],
+  imports: [LoadingIndicatorComponent],
   templateUrl: './role-list.component.html',
   styleUrl: './role-list.component.scss',
 })

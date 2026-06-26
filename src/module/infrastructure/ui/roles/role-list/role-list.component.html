@@ -1,51 +1,50 @@
-<section class="role-page" aria-labelledby="role-list-title">
-  <header class="role-page__header">
-    <div>
-      <h1 id="role-list-title">Roles</h1>
-      <p class="role-page__subtitle">Manage application roles</p>
-    </div>
-    <a class="role-page__secondary-link" routerLink="/users">Users</a>
-  </header>
-
-  @if (error(); as errorMessage) {
-    <p class="role-page__error" role="alert">{{ errorMessage }}</p>
-  }
-
-  @if (loading()) {
-    <app-loading-indicator label="Loading roles…" />
-  } @else {
-    <div class="role-table" role="region" aria-label="Role list">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Description</th>
-            <th scope="col"><span class="visually-hidden">Actions</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (role of roles(); track role.id) {
-            <tr>
-              <td>{{ role.name }}</td>
-              <td>{{ role.description }}</td>
-              <td class="role-table__actions">
-                <button
-                  type="button"
-                  class="role-table__danger"
-                  [disabled]="deletingId() === role.id"
-                  (click)="requestDelete(role)"
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="3" class="role-table__empty">No roles found.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
-</section>
+<section class="pc-page" aria-labelledby="role-list-title">
+  <header class="pc-page__header">
+    <div>
+      <h1 id="role-list-title">Roles</h1>
+      <p class="pc-page__subtitle">Define and manage access roles across the platform</p>
+    </div>
+  </header>
+
+  @if (error(); as errorMessage) {
+    <p class="pc-alert pc-alert--error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (loading()) {
+    <app-loading-indicator label="Loading roles…" />
+  } @else {
+    <div class="pc-card pc-table-wrap" role="region" aria-label="Role list">
+      <table class="pc-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (role of roles(); track role.id) {
+            <tr>
+              <td>{{ role.name }}</td>
+              <td>{{ role.description }}</td>
+              <td class="pc-table__actions">
+                <button
+                  type="button"
+                  class="pc-btn pc-btn--danger"
+                  [disabled]="deletingId() === role.id"
+                  (click)="requestDelete(role)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="pc-table__empty">No roles found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

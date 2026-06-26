@@ -1,65 +1,64 @@
-<section class="user-page" aria-labelledby="user-list-title">
-  <header class="user-page__header">
-    <div>
-      <h1 id="user-list-title">Users</h1>
-      <p class="user-page__subtitle">Manage application users</p>
-    </div>
-    <div class="user-page__nav">
-      <a class="user-page__secondary-link" routerLink="/roles">Roles</a>
-      <a class="user-page__primary-action" routerLink="/users/new">Create user</a>
-    </div>
-  </header>
-
-  @if (error(); as errorMessage) {
-    <p class="user-page__error" role="alert">{{ errorMessage }}</p>
-  }
-
-  @if (loading()) {
-    <app-loading-indicator label="Loading users…" />
-  } @else {
-    <div class="user-table" role="region" aria-label="User list">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Email</th>
-            <th scope="col">Role</th>
-            <th scope="col"><span class="visually-hidden">Actions</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (user of users(); track user.id) {
-            <tr>
-              <td>{{ user.name }}</td>
-              <td>{{ user.email }}</td>
-              <td>
-                <span class="user-table__role">{{ user.role }}</span>
-              </td>
-              <td class="user-table__actions">
-                @if (canEditUser(user.id)) {
-                  <a class="user-table__link" [routerLink]="['/users', user.id, 'edit']">Edit</a>
-                } @else {
-                  <span class="user-table__restricted" title="Users with ID greater than 10 cannot be edited">
-                    Edit restricted
-                  </span>
-                }
-                <button
-                  type="button"
-                  class="user-table__danger"
-                  [disabled]="deletingId() === user.id"
-                  (click)="requestDelete(user)"
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="4" class="user-table__empty">No users found.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
-</section>
+<section class="pc-page" aria-labelledby="user-list-title">
+  <header class="pc-page__header">
+    <div>
+      <h1 id="user-list-title">Users</h1>
+      <p class="pc-page__subtitle">Manage application users and access permissions</p>
+    </div>
+    <div class="pc-page__actions">
+      <a class="pc-btn pc-btn--primary" routerLink="/users/new">Create user</a>
+    </div>
+  </header>
+
+  @if (error(); as errorMessage) {
+    <p class="pc-alert pc-alert--error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (loading()) {
+    <app-loading-indicator label="Loading users…" />
+  } @else {
+    <div class="pc-card pc-table-wrap" role="region" aria-label="User list">
+      <table class="pc-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Role</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track user.id) {
+            <tr>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="pc-badge">{{ user.role }}</span>
+              </td>
+              <td class="pc-table__actions">
+                @if (canEditUser(user.id)) {
+                  <a class="pc-btn pc-btn--ghost" [routerLink]="['/users', user.id, 'edit']">Edit</a>
+                } @else {
+                  <span class="pc-table__muted" title="Users with ID greater than 10 cannot be edited">
+                    Edit restricted
+                  </span>
+                }
+                <button
+                  type="button"
+                  class="pc-btn pc-btn--danger"
+                  [disabled]="deletingId() === user.id"
+                  (click)="requestDelete(user)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="pc-table__empty">No users found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

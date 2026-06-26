@@ -1,0 +1,71 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--pc-font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--pc-color-text);
+  background-color: var(--pc-color-bg);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgb(29 78 216 / 6%) 0%, transparent 42%),
+    radial-gradient(circle at 100% 0%, rgb(15 23 42 / 5%) 0%, transparent 38%),
+    linear-gradient(180deg, var(--pc-color-bg) 0%, var(--pc-color-bg-accent) 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--pc-color-text);
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

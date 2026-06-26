@@ -1,27 +1,29 @@
-<section class="people-list" aria-labelledby="people-list-title">
-  <header class="people-list__header">
-    <h1 id="people-list-title">People</h1>
-    <p class="people-list__subtitle">Hexagonal architecture feature module</p>
+<section class="pc-page pc-page--narrow" aria-labelledby="people-list-title">
+  <header class="pc-page__header">
+    <div>
+      <h1 id="people-list-title">People</h1>
+      <p class="pc-page__subtitle">Directory of team members and promotion eligibility</p>
+    </div>
   </header>
 
   @if (presenter.loading()) {
     <app-loading-indicator label="Loading people…" />
   } @else if (presenter.error(); as errorMessage) {
-    <p class="people-list__error" role="alert">{{ errorMessage }}</p>
+    <p class="pc-alert pc-alert--error" role="alert">{{ errorMessage }}</p>
   } @else {
-    <ul class="people-list__items">
+    <ul class="pc-list">
       @for (person of presenter.people(); track person.id) {
-        <li class="people-list__item">
+        <li class="pc-list__item">
           <div>
             <strong>{{ person.name }}</strong>
-            <span class="people-list__email">{{ person.email }}</span>
+            <span class="pc-list__meta">{{ person.email }}</span>
           </div>
           @if (person.canBePromoted) {
-            <span class="people-list__badge">Eligible for promotion</span>
+            <span class="pc-badge pc-badge--success">Eligible for promotion</span>
           }
         </li>
       } @empty {
-        <li class="people-list__empty">No people found.</li>
+        <li class="pc-list__empty">No people found.</li>
       }
     </ul>
   }

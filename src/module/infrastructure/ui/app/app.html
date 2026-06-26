@@ -1,11 +1,35 @@
-@if (globalLoading()) {
-  <div class="app-loading" role="status" aria-live="polite">
-    <app-loading-indicator label="Loading data…" />
-  </div>
-}
+<div class="app-shell">
+  <aside class="app-sidebar" aria-label="Main navigation">
+    <div class="app-sidebar__brand">
+      <span class="app-sidebar__logo" aria-hidden="true">PC</span>
+      <div>
+        <p class="app-sidebar__title">People Craft</p>
+        <p class="app-sidebar__tagline">Workforce management</p>
+      </div>
+    </div>
 
-<p class="app-date" aria-label="Current date">{{ formattedDate }}</p>
+    <nav class="app-sidebar__nav">
+      <a class="app-sidebar__link" routerLink="/users" routerLinkActive="is-active">Users</a>
+      <a class="app-sidebar__link" routerLink="/roles" routerLinkActive="is-active">Roles</a>
+      <a class="app-sidebar__link" routerLink="/people" routerLinkActive="is-active">People</a>
+    </nav>
+  </aside>
+
+  <div class="app-body">
+    @if (globalLoading()) {
+      <div class="app-loading" role="status" aria-live="polite">
+        <app-loading-indicator label="Loading data…" />
+      </div>
+    }
+
+    <main class="app-main">
+      <router-outlet />
+    </main>
+
+    <footer class="app-footer">
+      <time class="app-date" [attr.datetime]="todayIso">{{ formattedDate }}</time>
+    </footer>
+  </div>
+</div>
 
 <app-confirmation-dialog />
-
-<router-outlet />

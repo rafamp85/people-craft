@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { DATE_FORMAT } from '@common/domain/date-format.port';
 import { selectIsGlobalLoading } from '@module/infrastructure/adapters/store/loading/loading.selectors';
@@ -9,7 +9,7 @@ import { LoadingIndicatorComponent } from '@common/infrastructure/ui/loading-ind
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LoadingIndicatorComponent, ConfirmationDialogComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LoadingIndicatorComponent, ConfirmationDialogComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -22,4 +22,5 @@ export class AppComponent {
   });
 
   protected readonly formattedDate = this.dateFormat.format(new Date());
+  protected readonly todayIso = new Date().toISOString().slice(0, 10);
 }

@@ -1,62 +1,64 @@
-<section class="user-page" aria-labelledby="user-form-title">
-  <header class="user-page__header">
-    <div>
-      <h1 id="user-form-title">{{ isEditMode ? 'Edit user' : 'Create user' }}</h1>
-      <p class="user-page__subtitle">
-        {{ isEditMode ? 'Update user details' : 'Add a new user to the system' }}
-      </p>
-    </div>
-    <a class="user-page__secondary-action" routerLink="/users">Back to list</a>
-  </header>
-
-  @if (loading()) {
-    <app-loading-indicator label="Loading user…" />
-  } @else {
-    @if (error(); as errorMessage) {
-      <p class="user-page__error" role="alert">{{ errorMessage }}</p>
-    }
-
-    <form class="user-form" (submit)="onSubmit($event)" novalidate>
-      <div class="user-form__field">
-        <label for="user-name">Name</label>
-        <input id="user-name" type="text" autocomplete="name" [formField]="userForm.name" />
-        @if (userForm.name().touched() && userForm.name().invalid()) {
-          <p class="user-form__field-error" role="alert">
-            {{ userForm.name().errors()[0]?.message }}
-          </p>
-        }
-      </div>
-
-      <div class="user-form__field">
-        <label for="user-email">Email</label>
-        <input id="user-email" type="email" autocomplete="email" [formField]="userForm.email" />
-        @if (userForm.email().touched() && userForm.email().invalid()) {
-          <p class="user-form__field-error" role="alert">
-            {{ userForm.email().errors()[0]?.message }}
-          </p>
-        }
-      </div>
-
-      <div class="user-form__field">
-        <label for="user-role">Role</label>
-        <select id="user-role" [formField]="userForm.role">
-          @for (roleOption of roleOptions; track roleOption.value) {
-            <option [value]="roleOption.value">{{ roleOption.label }}</option>
-          }
-        </select>
-        @if (userForm.role().touched() && userForm.role().invalid()) {
-          <p class="user-form__field-error" role="alert">
-            {{ userForm.role().errors()[0]?.message }}
-          </p>
-        }
-      </div>
-
-      <div class="user-form__actions">
-        <a class="user-page__secondary-action" routerLink="/users">Cancel</a>
-        <button type="submit" class="user-form__submit" [disabled]="saving()">
-          {{ saving() ? 'Saving…' : isEditMode ? 'Update user' : 'Create user' }}
-        </button>
-      </div>
-    </form>
-  }
-</section>
+<section class="pc-page pc-page--narrow" aria-labelledby="user-form-title">
+  <header class="pc-page__header">
+    <div>
+      <h1 id="user-form-title">{{ isEditMode ? 'Edit user' : 'Create user' }}</h1>
+      <p class="pc-page__subtitle">
+        {{ isEditMode ? 'Update user details and role assignment' : 'Add a new user to the system' }}
+      </p>
+    </div>
+    <a class="pc-btn pc-btn--secondary" routerLink="/users">Back to list</a>
+  </header>
+
+  @if (loading()) {
+    <app-loading-indicator label="Loading user…" />
+  } @else {
+    @if (error(); as errorMessage) {
+      <p class="pc-alert pc-alert--error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <div class="pc-card">
+      <form class="pc-form" (submit)="onSubmit($event)" novalidate>
+        <div class="pc-form__field">
+          <label for="user-name">Name</label>
+          <input id="user-name" type="text" autocomplete="name" [formField]="userForm.name" />
+          @if (userForm.name().touched() && userForm.name().invalid()) {
+            <p class="pc-form__error" role="alert">
+              {{ userForm.name().errors()[0]?.message }}
+            </p>
+          }
+        </div>
+
+        <div class="pc-form__field">
+          <label for="user-email">Email</label>
+          <input id="user-email" type="email" autocomplete="email" [formField]="userForm.email" />
+          @if (userForm.email().touched() && userForm.email().invalid()) {
+            <p class="pc-form__error" role="alert">
+              {{ userForm.email().errors()[0]?.message }}
+            </p>
+          }
+        </div>
+
+        <div class="pc-form__field">
+          <label for="user-role">Role</label>
+          <select id="user-role" [formField]="userForm.role">
+            @for (roleOption of roleOptions; track roleOption.value) {
+              <option [value]="roleOption.value">{{ roleOption.label }}</option>
+            }
+          </select>
+          @if (userForm.role().touched() && userForm.role().invalid()) {
+            <p class="pc-form__error" role="alert">
+              {{ userForm.role().errors()[0]?.message }}
+            </p>
+          }
+        </div>
+
+        <div class="pc-form__actions">
+          <a class="pc-btn pc-btn--secondary" routerLink="/users">Cancel</a>
+          <button type="submit" class="pc-btn pc-btn--primary" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : isEditMode ? 'Update user' : 'Create user' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</section>
