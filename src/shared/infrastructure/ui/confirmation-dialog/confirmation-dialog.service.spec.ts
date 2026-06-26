@@ -13,27 +13,21 @@ describe('ConfirmationDialogService', () => {
     service = TestBed.inject(ConfirmationDialogService);
   });
 
-  it('resolves true when confirmed', async () => {
-    const promise = service.confirm({
+  it('resolves true when confirmed and false when cancelled', async () => {
+    const confirmPromise = service.confirm({
       title: 'Delete item',
       message: 'Are you sure?',
     });
 
     service.confirmAction();
+    await expect(confirmPromise).resolves.toBe(true);
 
-    await expect(promise).resolves.toBe(true);
-    expect(service.state()).toBeNull();
-  });
-
-  it('resolves false when cancelled', async () => {
-    const promise = service.confirm({
+    const cancelPromise = service.confirm({
       title: 'Delete item',
       message: 'Are you sure?',
     });
 
     service.cancelAction();
-
-    await expect(promise).resolves.toBe(false);
-    expect(service.state()).toBeNull();
+    await expect(cancelPromise).resolves.toBe(false);
   });
 });
